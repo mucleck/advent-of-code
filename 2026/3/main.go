@@ -18,49 +18,27 @@ func main() {
 
 	mapilla := make(map[Punto]struct{}, 0)
 	var cuadrados, cuadrados2 int
-
 	filas := strings.Split(string(f), "\n")
 
 	for i, fila := range filas {
 		for j, c := range fila {
 			if c == '#' {
-				p := Punto{
-					x: i,
-					y: j,
-				}
+				p := Punto{x: i, y: j}
 				mapilla[p] = struct{}{}
 			}
 		}
 	}
 
-	for p := range mapilla {
-		for i := range len(filas[0]) - p.x {
-			if i == 0 {
-				continue
-			}
-
-			s := Punto{
-				x: p.x + i,
-				y: p.y + i,
-			}
-
-			if !existe(mapilla, s) || !existe(mapilla, Punto{x: p.x, y: s.y}) || !existe(mapilla, Punto{x: s.x, y: p.y}) {
-				continue
-			}
-
-			cuadrados++
-		}
-	}
-
 	for a := range mapilla {
 		for i := range len(filas[0]) - a.x {
-			if i == 0 { // ugly  ahh code
+			if i == 0 { // ugly  ahh code put a foooooooor
 				continue
 			}
 
 			s := Punto{x: a.x + i, y: a.y + i}
 
 			if existe(mapilla, s) && existe(mapilla, Punto{x: a.x, y: s.y}) && existe(mapilla, Punto{x: s.x, y: a.y}) {
+				cuadrados++
 				cuadrados2++
 			}
 
@@ -83,7 +61,6 @@ func main() {
 			}
 		}
 	}
-
 	fmt.Println("resultado")
 	fmt.Println(cuadrados)
 	fmt.Println(cuadrados2)
